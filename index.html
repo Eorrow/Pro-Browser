@@ -3,36 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#091321">
-<meta name="description" content="C Browser - Premium web browsing experience">
+<meta name="theme-color" content="#080D18">
+<meta name="description" content="Pro-Browser - Your world, your web">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>C Browser</title>
+<title>Pro-Browser</title>
 <style>
-:root{color-scheme:dark;--bg:#08111e;--panel:#111f31;--line:#2b405a;--muted:#91a4ba;--blue:#a9d2fa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3552 0,transparent 55%),var(--bg);color:#f4f8ff;font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
-header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;background:#091321ed;backdrop-filter:blur(15px);z-index:5}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#e1f1ff,#669bd3);color:#091321;display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 5px 25px #6ba9e855}.brand strong{letter-spacing:3px}.sub{font-size:10px;color:var(--muted);letter-spacing:2px}
-main{max-width:900px;margin:auto;padding:22px 18px 50px}.toolbar{display:flex;gap:8px;align-items:center}.address{display:flex;gap:8px;align-items:center;flex:1;min-width:0;padding:7px 9px 7px 13px;border:1px solid #405875;background:#0c1929;border-radius:13px}.address input{flex:1;min-width:0;background:transparent;border:0;color:white;font-size:14px;outline:none}.btn{background:#162940;color:#eef6ff;border:1px solid #354c67;border-radius:11px;padding:10px 13px;cursor:pointer}.btn:hover{background:#23405e}.primary{background:linear-gradient(120deg,#d5eaff,#79aee3);color:#0b1929;border:0;border-radius:11px;padding:11px 17px;font-weight:750;cursor:pointer}.tabs{display:flex;gap:8px;overflow:auto;padding:13px 0}.tab{border:1px solid #344963;background:#111f31;color:#dcecff;border-radius:10px;padding:9px 13px;white-space:nowrap;cursor:pointer}.tab.active{background:#294768;border-color:#86b5e5}.hero{text-align:center;padding:55px 10px 28px}.hero .biglogo{font-size:54px;font-weight:950;letter-spacing:8px;background:linear-gradient(100deg,#e2f1ff,#74a9df);background-clip:text;color:transparent}.hero h1{font-size:27px;letter-spacing:5px;margin:0}.muted{color:var(--muted)}.search{max-width:650px;margin:0 auto;display:flex;gap:8px;padding:8px;border:1px solid #405875;background:#111f31;border-radius:16px;box-shadow:0 15px 45px #0005}.search input{flex:1;min-width:0;background:transparent;border:0;padding:8px;color:white;outline:none}.label{display:flex;justify-content:space-between;margin:34px 0 13px;color:var(--muted);font-size:11px;letter-spacing:2px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{background:linear-gradient(140deg,#172b42,#101a2a);border:1px solid #304660;border-radius:15px;padding:18px 8px;color:white;text-align:center;cursor:pointer}.tile:hover{border-color:#9ac7f2;transform:translateY(-2px)}.tile .emoji{font-size:27px;margin-bottom:8px}.tile span{font-size:12px}.panel{background:#111f31;border:1px solid var(--line);border-radius:15px;padding:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #293b51}.row:last-child{border:0}.section{display:none}.section.show{display:block}.notice{margin-top:15px;padding:12px;border-radius:10px;background:#19354a;color:#d9edff;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:18px 0}.footer{text-align:center;color:#71869e;font-size:10px;letter-spacing:2px;margin-top:35px}
-@media(max-width:560px){header{padding:0 13px}.sub{letter-spacing:1px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding-top:42px}.hero h1{font-size:23px}.toolbar .navbtn{padding:10px}.toolbar .primary{padding:10px}.brand strong{font-size:14px}}
+:root{color-scheme:dark;--bg:#080d18;--panel:#111c2d;--line:#293d59;--blue:#65baff;--muted:#91a5bf}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3c60,transparent 55%),var(--bg);color:#f4f8ff;font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;background:#091321ed;backdrop-filter:blur(15px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#b9e4ff,#398bd4);color:#071321;display:grid;place-items:center;font-size:20px;font-weight:950;box-shadow:0 5px 25px #58aaff55}.brand strong{letter-spacing:2px;font-size:14px}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+main{max-width:850px;margin:auto;padding:18px 16px 50px}
+.toolbar{display:flex;gap:7px;align-items:center}.address{display:flex;gap:7px;align-items:center;flex:1;min-width:0;padding:7px 9px;border:1px solid #405875;background:#0c1929;border-radius:13px}.address input{flex:1;min-width:0;background:transparent;border:0;color:white;font-size:13px;outline:none}
+.btn{background:#162940;color:#eef6ff;border:1px solid #354c67;border-radius:11px;padding:10px 12px;cursor:pointer}.btn:hover{background:#23405e}.primary{background:linear-gradient(120deg,#a9dcff,#529fe5);color:#071729;border:0;border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0}.tab{border:1px solid #344963;background:#111f31;color:#dcecff;border-radius:10px;padding:9px 13px;white-space:nowrap;cursor:pointer}.tab.active{background:#294768;border-color:#86b5e5}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:nowrap;font-size:12px}
+.hero{text-align:center;padding:24px 5px 18px}.hero .biglogo{font-size:43px;font-weight:950;letter-spacing:5px;background:linear-gradient(100deg,#e2f1ff,#58aaff);background-clip:text;color:transparent}.hero h1{font-size:23px;letter-spacing:4px;margin:0}.muted{color:var(--muted)}
+.widgetgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 17px}
+.widget{background:linear-gradient(145deg,#172b43,#101a2a);border:1px solid #304660;border-radius:17px;padding:16px;min-width:0}
+.wlabel{font-size:10px;letter-spacing:2px;color:#91aaca}.time{font-size:35px;font-weight:800;letter-spacing:1px;margin:5px 0}.weatherTemp{font-size:31px;font-weight:800}.weatherIcon{font-size:27px}
+.search{display:flex;gap:8px;padding:8px;border:1px solid #405875;background:#111f31;border-radius:17px;box-shadow:0 15px 45px #0005}.search input{flex:1;min-width:0;background:transparent;border:0;padding:8px;color:white;outline:none}
+.label{display:flex;justify-content:space-between;margin:25px 0 13px;color:var(--muted);font-size:11px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.tile{background:linear-gradient(140deg,#172b42,#101a2a);border:1px solid #304660;border-radius:15px;padding:16px 7px;color:white;text-align:center;cursor:pointer}
+.tile:hover{border-color:#9ac7f2;transform:translateY(-2px)}.tile .emoji{font-size:26px;margin-bottom:8px}.tile span{font-size:12px}
+.panel{background:#111f31;border:1px solid var(--line);border-radius:15px;padding:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #293b51}.row:last-child{border:0}
+.section{display:none}.section.show{display:block}.notice{margin-top:15px;padding:12px;border-radius:10px;background:#19354a;color:#d9edff;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:18px 0}.footer{text-align:center;color:#71869e;font-size:10px;letter-spacing:2px;margin-top:35px}
+@media(max-width:560px){header{padding:0 12px}.sub{letter-spacing:1px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tile{padding:13px 3px}.tile span{font-size:10px}.hero{padding-top:20px}.toolbar .navbtn{padding:10px 9px}.widget{padding:13px}.time{font-size:29px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">C</div><div><strong>C BROWSER</strong><div class="sub">YOUR WORLD. ONE WINDOW.</div></div></div>
- <div class="sub">VERSION 1.0</div>
+ <div class="brand"><div class="logo">PB</div><div><strong>PRO-BROWSER</strong><div class="sub">YOUR WORLD. YOUR WEB.</div></div></div>
+ <div class="sub">V2.0</div>
 </header>
 <main>
  <div class="toolbar">
-  <button class="btn navbtn" id="back" aria-label="Back">←</button><button class="btn navbtn" id="forward" aria-label="Forward">→</button><button class="btn navbtn" id="refresh" aria-label="Refresh">↻</button>
+  <button class="btn navbtn" id="back">←</button>
+  <button class="btn navbtn" id="forward">→</button>
+  <button class="btn navbtn" id="refresh">↻</button>
   <div class="address"><span class="muted">⌕</span><input id="address" placeholder="ค้นหาหรือใส่ที่อยู่เว็บไซต์"><button class="primary" id="go">ไป</button></div>
  </div>
  <div class="tabs" id="tabs"></div>
  <nav class="toolbar">
-  <button class="btn active" data-page="home">⌂ หน้าหลัก</button><button class="btn" data-page="bookmarks">☆ เว็บโปรด</button><button class="btn" data-page="history">◷ ประวัติ</button><button class="btn" data-page="settings">⚙ ตั้งค่า</button>
+  <button class="btn active" data-page="home">⌂ หน้าหลัก</button>
+  <button class="btn" data-page="bookmarks">☆ เว็บโปรด</button>
+  <button class="btn" data-page="history">◷ ประวัติ</button>
+  <button class="btn" data-page="settings">⚙ ตั้งค่า</button>
  </nav>
  <section class="section show" id="home">
-  <div class="hero"><div class="biglogo">C</div><h1>C BROWSER</h1><p class="muted">DISCOVER MORE. EXPERIENCE FREEDOM.</p></div>
+  <div class="hero"><div class="biglogo">PB</div><h1>PRO-BROWSER</h1><p class="muted">YOUR WORLD. YOUR WEB.</p></div>
+  <div class="widgetgrid">
+   <div class="widget">
+    <div class="wlabel">LOCAL TIME</div>
+    <div class="time" id="clockTime">--:--:--</div>
+    <div class="muted" id="clockDate" style="font-size:12px">กำลังโหลดวันที่...</div>
+   </div>
+   <div class="widget">
+    <div class="wlabel">WEATHER</div>
+    <div style="display:flex;align-items:center;gap:9px;margin-top:7px">
+     <div class="weatherIcon" id="weatherIcon">🌤️</div>
+     <div><div class="weatherTemp" id="weatherTemp">--°C</div><div class="muted" id="weatherDesc" style="font-size:11px">กำลังตรวจสอบ...</div></div>
+    </div>
+    <div class="muted" id="weatherPlace" style="font-size:11px;margin-top:8px">รอสภาพอากาศ</div>
+   </div>
+  </div>
   <form class="search" id="search"><input id="query" placeholder="วันนี้อยากค้นหาอะไร?"><button class="primary">ค้นหา</button></form>
   <div class="label"><span>QUICK ACCESS</span><span>เว็บไซต์ยอดนิยม</span></div>
   <div class="grid">
@@ -45,13 +82,14 @@ main{max-width:900px;margin:auto;padding:22px 18px 50px}.toolbar{display:flex;ga
    <button class="tile" data-url="https://www.netflix.com"><div class="emoji">🎬</div><span>Netflix</span></button>
    <button class="tile" data-url="https://www.wikipedia.org"><div class="emoji">📚</div><span>ความรู้</span></button>
   </div>
-  <div class="panel" style="margin-top:22px"><strong>✦ C Browser Experience</strong><p class="muted" style="font-size:12px;line-height:1.7;margin-bottom:0">พื้นที่ค้นหาและสำรวจโลกออนไลน์ในแบบของคุณ บันทึกเว็บไซต์ที่ชอบและกลับมาใช้งานได้ง่าย</p></div>
+  <div class="panel" style="margin-top:20px"><strong>✦ PRO-BROWSER EXPERIENCE</strong><p class="muted" style="font-size:12px;line-height:1.8;margin-bottom:0">พื้นที่ค้นหาและสำรวจโลกออนไลน์ในแบบของคุณ ทุกอย่างที่คุณชอบ รวมไว้ในหน้าต่างเดียว</p></div>
  </section>
  <section class="section" id="bookmarks"><h3>☆ เว็บไซต์โปรด</h3><div class="panel" id="bookmarkList"></div></section>
  <section class="section" id="history"><h3>◷ ประวัติการเข้าชม</h3><div class="panel" id="historyList"></div><button class="btn" id="clearHistory" style="margin-top:12px">ล้างประวัติ</button></section>
- <section class="section" id="settings"><h3>⚙ ตั้งค่า</h3><div class="panel"><div class="row"><span>เครื่องมือค้นหา</span><span class="muted">Google</span></div><div class="row"><span>ธีม</span><span class="muted">Premium Dark</span></div><div class="row"><span>เวอร์ชัน</span><span class="muted">1.0.0</span></div><p class="muted" style="font-size:12px">ข้อมูลบุ๊กมาร์กและประวัติจัดเก็บในอุปกรณ์นี้</p></div></section>
+ <section class="section" id="settings"><h3>⚙ ตั้งค่า</h3><div class="panel"><div class="row"><span>เครื่องมือค้นหา</span><span class="muted">Google</span></div><div class="row"><span>ธีม</span><span class="muted">PB Custom Dark</span></div><div class="row"><span>เวอร์ชัน</span><span class="muted">2.0.0</span></div><p class="muted" style="font-size:12px">ข้อมูลบุ๊กมาร์กและประวัติจัดเก็บในอุปกรณ์นี้</p></div></section>
  <div id="notice" class="notice" hidden></div>
- <div class="footer">C BROWSER • BUILT TO EXPLORE</div>
+ <div class="footer">PRO-BROWSER • BUILT TO EXPLORE</div>
 </main>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
