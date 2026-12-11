@@ -1,11 +1,12 @@
+
 {
-  "name": "C Browser",
-  "short_name": "C Browser",
-  "description": "Premium web browsing experience",
+  "name": "Pro-Browser",
+  "short_name": "Pro-Browser",
+  "description": "Your world. Your web.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#08111e",
-  "theme_color": "#091321",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
   "icons": [
     {
       "src": "icon.svg",
