@@ -45,6 +45,34 @@ nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:n
   <button class="btn navbtn" id="forward">→</button>
   <button class="btn navbtn" id="refresh">↻</button>
   <div class="address"><span class="muted">⌕</span><input id="address" placeholder="ค้นหาหรือใส่ที่อยู่เว็บไซต์"><button class="primary" id="go">ไป</button></div>
+  
+ </div>
+ <div class="tabs" id="tabs"></div>
+ <nav class="toolbar">
+  <button class="btn active" data-page="home">⌂ หน้าหลัก</button>
+  <button class="btn" data-page="bookmarks">☆ เว็บโปรด</button>
+  <button class="btn" data-page="history">◷ ประวัติ</button>
+  <button class="btn" data-page="settings">⚙ ตั้งค่า</button>
+ </nav>
+ <section class="section show" id="home">
+  <div class="hero"><div class="biglogo">PB</div><h1>PRO-BROWSER</h1><p class="muted">YOUR WORLD. YOUR WEB.</p></div>
+  <div class="widgetgrid">
+   <div class="widget">
+    <div class="wlabel">LOCAL TIME</div>
+    <div class="time" id="clockTime">--:--:--</div>
+    <div class="muted" id="clockDate" style="font-size:12px">กำลังโหลดวันที่...</div>
+   </div>
+   <div class="widget">
+    <div class="wlabel">WEATHER</div>
+    <div style="display:flex;align-items:center;gap:9px;margin-top:7px">
+     <div class="weatherIcon" id="weatherIcon">🌤️</div>
+     <div><div class="weatherTemp" id="weatherTemp">--°C</div><div class="muted" id="weatherDesc" style="font-size:11px">กำลังตรวจสอบ...</div></div>
+    </div>
+    <div class="muted" id="weatherPlace" style="font-size:11px;margin-top:8px">รอสภาพอากาศ</div>
+   </div>
+  </div>
+  <form class="search" id="search"><input id="query" placeholder="วันนี้อยากค้นหาอะไร?"><button class="primary">ค้นหา</button></form>
+  <div class="label"><span>QUICK ACCESS</span><span>เว็บไซต์ยอดนิยม</span></div>
 
 <div class="grid">
   <button class="tile" data-url="https://chatgpt.com">
@@ -95,43 +123,7 @@ nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:n
     <div class="emoji">📁</div><span>Google Drive</span>
   </button>
 </div>
- </div>
- <div class="tabs" id="tabs"></div>
- <nav class="toolbar">
-  <button class="btn active" data-page="home">⌂ หน้าหลัก</button>
-  <button class="btn" data-page="bookmarks">☆ เว็บโปรด</button>
-  <button class="btn" data-page="history">◷ ประวัติ</button>
-  <button class="btn" data-page="settings">⚙ ตั้งค่า</button>
- </nav>
- <section class="section show" id="home">
-  <div class="hero"><div class="biglogo">PB</div><h1>PRO-BROWSER</h1><p class="muted">YOUR WORLD. YOUR WEB.</p></div>
-  <div class="widgetgrid">
-   <div class="widget">
-    <div class="wlabel">LOCAL TIME</div>
-    <div class="time" id="clockTime">--:--:--</div>
-    <div class="muted" id="clockDate" style="font-size:12px">กำลังโหลดวันที่...</div>
-   </div>
-   <div class="widget">
-    <div class="wlabel">WEATHER</div>
-    <div style="display:flex;align-items:center;gap:9px;margin-top:7px">
-     <div class="weatherIcon" id="weatherIcon">🌤️</div>
-     <div><div class="weatherTemp" id="weatherTemp">--°C</div><div class="muted" id="weatherDesc" style="font-size:11px">กำลังตรวจสอบ...</div></div>
-    </div>
-    <div class="muted" id="weatherPlace" style="font-size:11px;margin-top:8px">รอสภาพอากาศ</div>
-   </div>
-  </div>
-  <form class="search" id="search"><input id="query" placeholder="วันนี้อยากค้นหาอะไร?"><button class="primary">ค้นหา</button></form>
-  <div class="label"><span>QUICK ACCESS</span><span>เว็บไซต์ยอดนิยม</span></div>
-  <div class="grid">
-   <button class="tile" data-url="https://www.google.com"><div class="emoji">🔍</div><span>Google</span></button>
-   <button class="tile" data-url="https://www.youtube.com"><div class="emoji">▶️</div><span>YouTube</span></button>
-   <button class="tile" data-url="https://www.facebook.com"><div class="emoji">ⓕ</div><span>Facebook</span></button>
-   <button class="tile" data-url="https://www.wikipedia.org"><div class="emoji">🌐</div><span>Wikipedia</span></button>
-   <button class="tile" data-url="https://www.google.com/maps"><div class="emoji">📍</div><span>Maps</span></button>
-   <button class="tile" data-url="https://www.tradingview.com"><div class="emoji">📈</div><span>TradingView</span></button>
-   <button class="tile" data-url="https://www.netflix.com"><div class="emoji">🎬</div><span>Netflix</span></button>
-   <button class="tile" data-url="https://www.wikipedia.org"><div class="emoji">📚</div><span>ความรู้</span></button>
-  </div>
+
   <div class="panel" style="margin-top:20px"><strong>✦ PRO-BROWSER EXPERIENCE</strong><p class="muted" style="font-size:12px;line-height:1.8;margin-bottom:0">พื้นที่ค้นหาและสำรวจโลกออนไลน์ในแบบของคุณ ทุกอย่างที่คุณชอบ รวมไว้ในหน้าต่างเดียว</p></div>
  </section>
  <section class="section" id="bookmarks"><h3>☆ เว็บไซต์โปรด</h3><div class="panel" id="bookmarkList"></div></section>
