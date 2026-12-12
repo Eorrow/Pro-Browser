@@ -1,1 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1f1ff"/><stop offset="1" stop-color="#669bd3"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="#091321"/><rect x="9" y="9" width="110" height="110" rx="24" fill="url(#g)"/><text x="64" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="91" font-weight="900" fill="#091321">C</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#101b39"/>
+      <stop offset="1" stop-color="#020611"/>
+    </linearGradient>
+    <linearGradient id="silver" x2="0.8" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#aabbd3"/>
+      <stop offset="1" stop-color="#526780"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1" y2="1">
+      <stop stop-color="#00eaff"/>
+      <stop offset="1" stop-color="#0755ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+
+  <circle cx="256" cy="256" r="205"
+    fill="none" stroke="#087cff" stroke-width="5"
+    opacity=".65"/>
+
+  <path d="M55 330 Q100 450 256 450 Q420 450 460 290"
+    fill="none" stroke="url(#blue)" stroke-width="12"
+    stroke-linecap="round" filter="url(#glow)"/>
+
+  <g fill="url(#silver)" stroke="#d9f3ff" stroke-width="3">
+    <path d="M105 145 H285 Q355 145 355 215
+      Q355 285 285 285 H195 L165 380 H95
+      L145 215 H275 Q290 215 290 200
+      Q290 185 275 185 H105 Z"/>
+
+    <path d="M280 230 H365 Q430 230 430 300
+      Q430 365 365 365 H255 L235 420 H175
+      L220 300 H360 Q375 300 375 285
+      Q375 270 360 270 H280 Z"/>
+  </g>
+
+  <path d="M80 410 Q190 470 330 410"
+    fill="none" stroke="url(#blue)" stroke-width="7"
+    filter="url(#glow)"/>
+
+  <g>
+    <circle cx="120" cy="112" r="11" fill="#ff4355"/>
+    <circle cx="155" cy="112" r="11" fill="#ffd43b"/>
+    <circle cx="190" cy="112" r="11" fill="#27db86"/>
+  </g>
+
+  <path d="M340 315 L390 365 L370 370 L380 395
+    L365 402 L352 378 L337 394 Z"
+    fill="#ffffff" stroke="#168bff" stroke-width="4"/>
+</svg>
