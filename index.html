@@ -191,5 +191,73 @@ nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:n
  <div class="footer">PRO-BROWSER • BUILT TO EXPLORE</div>
 </main>
 <script src="app.js"></script>
+
+<!-- PRO-BROWSER FUTURISTIC HOME -->
+<section class="pb-home" id="pbHome">
+
+  <div class="pb-glass pb-glow" style="padding:24px;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="pb-neon-text" style="font-size:22px;font-weight:800;letter-spacing:2px;">
+          PRO-BROWSER
+        </div>
+        <div style="font-size:11px;opacity:.55;letter-spacing:3px;">
+          FUTURE IS HERE
+        </div>
+      </div>
+
+      <div class="pb-glass-button">
+        <span style="color:#00cfff;">●</span> ONLINE
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:55px;margin-bottom:35px;">
+      <div id="pbClock" style="font-size:54px;font-weight:300;letter-spacing:3px;">
+        00:00
+      </div>
+      <div id="pbDate" style="font-size:13px;opacity:.6;margin-top:8px;">
+        LOADING DATE...
+      </div>
+    </div>
+
+    <div style="text-align:center;font-size:13px;opacity:.65;">
+      WELCOME TO YOUR DIGITAL WORLD
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+(function(){
+  function updatePBClock(){
+    const now = new Date();
+
+    const clock = document.getElementById('pbClock');
+    const date = document.getElementById('pbDate');
+
+    if(clock){
+      clock.textContent = now.toLocaleTimeString('th-TH',{
+        hour:'2-digit',
+        minute:'2-digit',
+        hour12:false
+      });
+    }
+
+    if(date){
+      date.textContent = now.toLocaleDateString('th-TH',{
+        weekday:'long',
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+      });
+    }
+  }
+
+  updatePBClock();
+  setInterval(updatePBClock,1000);
+})();
+</script>
 </body>
 </html>
