@@ -1,322 +1,184 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080D18">
-<meta name="description" content="Pro-Browser - Your world, your web">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>PRO-BROWSER</title>
- <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#111c2d;--line:#293d59;--blue:#65baff;--muted:#91a5bf}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b3c60,transparent 55%),var(--bg);color:#f4f8ff;font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
-header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;background:#091321ed;backdrop-filter:blur(15px);z-index:5}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#b9e4ff,#398bd4);color:#071321;display:grid;place-items:center;font-size:20px;font-weight:950;box-shadow:0 5px 25px #58aaff55}.brand strong{letter-spacing:2px;font-size:14px}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px}
-main{max-width:850px;margin:auto;padding:18px 16px 50px}
-.toolbar{display:flex;gap:7px;align-items:center}.address{display:flex;gap:7px;align-items:center;flex:1;min-width:0;padding:7px 9px;border:1px solid #405875;background:#0c1929;border-radius:13px}.address input{flex:1;min-width:0;background:transparent;border:0;color:white;font-size:13px;outline:none}
-.btn{background:#162940;color:#eef6ff;border:1px solid #354c67;border-radius:11px;padding:10px 12px;cursor:pointer}.btn:hover{background:#23405e}.primary{background:linear-gradient(120deg,#a9dcff,#529fe5);color:#071729;border:0;border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer}
-.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0}.tab{border:1px solid #344963;background:#111f31;color:#dcecff;border-radius:10px;padding:9px 13px;white-space:nowrap;cursor:pointer}.tab.active{background:#294768;border-color:#86b5e5}
-nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:nowrap;font-size:12px}
-.hero{text-align:center;padding:24px 5px 18px}.hero .biglogo{font-size:43px;font-weight:950;letter-spacing:5px;background:linear-gradient(100deg,#e2f1ff,#58aaff);background-clip:text;color:transparent}.hero h1{font-size:23px;letter-spacing:4px;margin:0}.muted{color:var(--muted)}
-.widgetgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 17px}
-.widget{background:linear-gradient(145deg,#172b43,#101a2a);border:1px solid #304660;border-radius:17px;padding:16px;min-width:0}
-.wlabel{font-size:10px;letter-spacing:2px;color:#91aaca}.time{font-size:35px;font-weight:800;letter-spacing:1px;margin:5px 0}.weatherTemp{font-size:31px;font-weight:800}.weatherIcon{font-size:27px}
-.search{display:flex;gap:8px;padding:8px;border:1px solid #405875;background:#111f31;border-radius:17px;box-shadow:0 15px 45px #0005}.search input{flex:1;min-width:0;background:transparent;border:0;padding:8px;color:white;outline:none}
-.label{display:flex;justify-content:space-between;margin:25px 0 13px;color:var(--muted);font-size:11px;letter-spacing:2px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
-.tile{background:linear-gradient(140deg,#172b42,#101a2a);border:1px solid #304660;border-radius:15px;padding:16px 7px;color:white;text-align:center;cursor:pointer}
-.tile:hover{border-color:#9ac7f2;transform:translateY(-2px)}.tile .emoji{font-size:26px;margin-bottom:8px}.tile span{font-size:12px}
-.panel{background:#111f31;border:1px solid var(--line);border-radius:15px;padding:16px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #293b51}.row:last-child{border:0}
-.section{display:none}.section.show{display:block}.notice{margin-top:15px;padding:12px;border-radius:10px;background:#19354a;color:#d9edff;font-size:12px}.empty{color:var(--muted);font-size:13px;padding:18px 0}.footer{text-align:center;color:#71869e;font-size:10px;letter-spacing:2px;margin-top:35px}
-@media(max-width:560px){header{padding:0 12px}.sub{letter-spacing:1px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tile{padding:13px 3px}.tile span{font-size:10px}.hero{padding-top:20px}.toolbar .navbtn{padding:10px 9px}.widget{padding:13px}.time{font-size:29px}}
-
-/* PRO-BROWSER FUTURISTIC GLASS HOME */
-
-.pb-home {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  padding: 22px 16px;
-  overflow: hidden;
-  color: #ffffff;
-  background:
-    radial-gradient(
-      circle at 15% 15%,
-      rgba(0, 190, 255, 0.18),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 85% 75%,
-      rgba(130, 70, 255, 0.16),
-      transparent 40%
-    ),
-    #080b14;
-}
-
-.pb-glass {
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 20px;
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-}
-
-.pb-glow {
-  box-shadow:
-    0 0 18px rgba(0, 190, 255, 0.12),
-    inset 0 0 18px rgba(255, 255, 255, 0.025);
-}
-
-.pb-glass-button {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  padding: 12px 16px;
-  transition: 0.25s ease;
-}
-
-.pb-glass-button:active {
-  transform: scale(0.96);
-  background: rgba(0, 190, 255, 0.16);
-}
-
-.pb-neon-text {
-  color: #ffffff;
-  text-shadow: 0 0 14px rgba(0, 190, 255, 0.55);
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="PRO-BROWSER Hybrid - Explore your world">
+  <title>PRO-BROWSER</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header>
- <div class="brand"><div class="logo">PP</div><div><strong>PRO-BROWSER</strong><div class="sub">YOUR WORLD. YOUR WEB.</div></div></div>
- <div class="sub">V2.0</div>
-</header>
-<main>
- <div class="toolbar">
-  <button class="btn navbtn" id="back">←</button>
-  <button class="btn navbtn" id="forward">→</button>
-  <button class="btn navbtn" id="refresh">↻</button>
-  <div class="address"><span class="muted">⌕</span><input id="address" placeholder="ค้นหาหรือใส่ที่อยู่เว็บไซต์"><button class="primary" id="go">ไป</button></div>
-  
- </div>
- <div class="tabs" id="tabs"></div>
- <nav class="toolbar">
-  <button class="btn active" data-page="home">⌂ หน้าหลัก</button>
-  <button class="btn" data-page="bookmarks">☆ เว็บโปรด</button>
-  <button class="btn" data-page="history">◷ ประวัติ</button>
-  <button class="btn" data-page="settings">⚙ ตั้งค่า</button>
- </nav>
- <section class="section show" id="home">
-  <div class="hero"><div class="biglogo">PP</div><h1>PRO-BROWSER</h1><p class="muted">YOUR WORLD. YOUR WEB.</p></div>
-  <div class="widgetgrid">
-   <div class="widget">
-    <div class="wlabel">LOCAL TIME</div>
-    <div class="time" id="clockTime">--:--:--</div>
-    <div class="muted" id="clockDate" style="font-size:12px">กำลังโหลดวันที่...</div>
-   </div>
-   <div class="widget">
-    <div class="wlabel">WEATHER</div>
-    <div style="display:flex;align-items:center;gap:9px;margin-top:7px">
-     <div class="weatherIcon" id="weatherIcon">🌤️</div>
-     <div><div class="weatherTemp" id="weatherTemp">--°C</div><div class="muted" id="weatherDesc" style="font-size:11px">กำลังตรวจสอบ...</div></div>
-    </div>
-    <div class="muted" id="weatherPlace" style="font-size:11px;margin-top:8px">รอสภาพอากาศ</div>
-   </div>
-  </div>
-  <form class="search" id="search"><input id="query" placeholder="วันนี้อยากค้นหาอะไร?"><button class="primary">ค้นหา</button></form>
-  <div class="label"><span>QUICK ACCESS</span><span>เว็บไซต์ยอดนิยม</span></div>
+  <div class="app-shell">
 
-<div class="grid">
-  <button class="tile" data-url="https://chatgpt.com">
-    <div class="emoji">🤖</div><span>ChatGPT</span>
-  </button>
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="หน้าแรก">
+        <span class="brand-icon">P</span>
+        <span class="brand-copy">
+          <strong>PRO-BROWSER</strong>
+          <small>YOUR WORLD. YOUR WEB.</small>
+        </span>
+      </button>
+      <div class="top-actions">
+        <span class="online-dot"></span>
+        <span class="online-text">HYBRID</span>
+        <button class="icon-button" id="newTabTop" title="แท็บใหม่">＋</button>
+      </div>
+    </header>
 
-  <button class="tile" data-url="https://www.tiktok.com">
-    <div class="emoji">🎵</div><span>TikTok</span>
-  </button>
+    <section class="browser-tools">
+      <div class="nav-buttons">
+        <button class="icon-button" id="backButton" title="ย้อนกลับ">←</button>
+        <button class="icon-button" id="forwardButton" title="ไปข้างหน้า">→</button>
+        <button class="icon-button" id="reloadButton" title="รีเฟรช">↻</button>
+        <button class="icon-button" id="homeNavButton" title="หน้าแรก">⌂</button>
+      </div>
+      <form class="address-bar" id="addressForm">
+        <span class="address-lock">⌕</span>
+        <input id="addressInput" type="text" placeholder="ค้นหาหรือใส่ URL เว็บไซต์" autocomplete="off">
+        <button type="submit" class="go-button">ไป</button>
+      </form>
+      <button class="icon-button bookmark-current" id="bookmarkCurrent" title="บันทึกเว็บโปรด">☆</button>
+    </section>
 
-  <button class="tile" data-url="https://line.me">
-    <div class="emoji">💚</div><span>LINE</span>
-  </button>
+    <section class="tab-strip">
+      <div class="tabs" id="tabList"></div>
+      <button class="add-tab" id="newTabButton" title="เพิ่มแท็บใหม่">＋</button>
+    </section>
 
-  <button class="tile" data-url="https://www.instagram.com">
-    <div class="emoji">📸</div><span>Instagram</span>
-  </button>
-
-  <button class="tile" data-url="https://www.facebook.com">
-    <div class="emoji">ⓕ</div><span>Facebook</span>
-  </button>
-
-  <button class="tile" data-url="https://www.youtube.com">
-    <div class="emoji">▶️</div><span>YouTube</span>
-  </button>
-
-  <button class="tile" data-url="https://www.google.com">
-    <div class="emoji">🔍</div><span>Google</span>
-  </button>
-
-  <button class="tile" data-url="https://www.tradingview.com">
-    <div class="emoji">📈</div><span>TradingView</span>
-  </button>
-
-  <button class="tile" data-url="https://www.netflix.com">
-    <div class="emoji">🎬</div><span>Netflix</span>
-  </button>
-
-  <button class="tile" data-url="https://www.google.com/maps">
-    <div class="emoji">📍</div><span>Maps</span>
-  </button>
-
-  <button class="tile" data-url="https://www.wikipedia.org">
-    <div class="emoji">🌐</div><span>Wikipedia</span>
-  </button>
-
-  <button class="tile" data-url="https://www.google.com/drive">
-    <div class="emoji">📁</div><span>Google Drive</span>
-  </button>
-</div>
-
-  <div class="panel" style="margin-top:20px"><strong>✦ PRO-BROWSER EXPERIENCE</strong><p class="muted" style="font-size:12px;line-height:1.8;margin-bottom:0">พื้นที่ค้นหาและสำรวจโลกออนไลน์ในแบบของคุณ ทุกอย่างที่คุณชอบ รวมไว้ในหน้าต่างเดียว</p></div>
- </section>
- <section class="section" id="bookmarks"><h3>☆ เว็บไซต์โปรด</h3><div class="panel" id="bookmarkList"></div></section>
- <section class="section" id="history"><h3>◷ ประวัติการเข้าชม</h3><div class="panel" id="historyList"></div><button class="btn" id="clearHistory" style="margin-top:12px">ล้างประวัติ</button></section>
- <section class="section" id="settings"><h3>⚙ ตั้งค่า</h3><div class="panel"><div class="row"><span>เครื่องมือค้นหา</span><span class="muted">Google</span></div><div class="row"><span>ธีม</span><span class="muted">PRO Custom Dark</span></div><div class="row"><span>เวอร์ชัน</span><span class="muted">2.0.0</span></div><p class="muted" style="font-size:12px">ข้อมูลบุ๊กมาร์กและประวัติจัดเก็บในอุปกรณ์นี้</p></div></section>
- <div id="notice" class="notice" hidden></div>
- <div class="footer">PRO-BROWSER • BUILT TO EXPLORE</div>
-</main>
-<script src="app.js"></script>
-
-<!-- PRO-BROWSER FUTURISTIC HOME -->
-<section class="pb-home" id="pbHome">
-
-  <div class="pb-glass pb-glow" style="padding:24px;">
-
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <div>
-        <div class="pb-neon-text" style="font-size:22px;font-weight:800;letter-spacing:2px;">
-          PRO-BROWSER
+    <main class="main-content">
+      <section class="page-view active" id="homePage">
+        <div class="hero">
+          <div class="hero-orb">P</div>
+          <div class="eyebrow">WELCOME TO YOUR DIGITAL WORLD</div>
+          <h1>PRO<span>-</span>BROWSER</h1>
+          <p>Explore without limits.</p>
         </div>
-        <div style="font-size:11px;opacity:.55;letter-spacing:3px;">
-          FUTURE IS HERE
+
+        <div class="dashboard-grid">
+          <article class="glass-card clock-card">
+            <div class="card-label">LOCAL TIME</div>
+            <div class="clock" id="clock">--:--:--</div>
+            <div class="muted" id="dateText">กำลังโหลด...</div>
+          </article>
+          <article class="glass-card weather-card">
+            <div class="card-label">WEATHER</div>
+            <div class="weather-main">
+              <span id="weatherIcon">🌤️</span>
+              <strong id="weatherTemp">--°C</strong>
+            </div>
+            <div class="muted" id="weatherText">กดเพื่อดูสภาพอากาศ</div>
+            <button class="small-button" id="weatherButton">ตรวจสภาพอากาศ</button>
+          </article>
         </div>
-      </div>
 
-      <div class="pb-glass-button">
-        <span style="color:#00cfff;">●</span> ONLINE
-      </div>
-    </div>
+        <form class="home-search" id="homeSearchForm">
+          <span>⌕</span>
+          <input id="homeSearchInput" type="text" placeholder="วันนี้อยากค้นหาอะไร?" autocomplete="off">
+          <button type="submit">ค้นหา</button>
+        </form>
 
-    <div style="text-align:center;margin-top:55px;margin-bottom:35px;">
-      <div id="pbClock" style="font-size:54px;font-weight:300;letter-spacing:3px;">
-        00:00
-      </div>
-      <div id="pbDate" style="font-size:13px;opacity:.6;margin-top:8px;">
-        LOADING DATE...
-      </div>
-    </div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR FAVORITES</span>
+            <h2>QUICK ACCESS</h2>
+          </div>
+          <button class="text-button" data-page="bookmarks">ดูทั้งหมด →</button>
+        </div>
 
-    <div style="text-align:center;font-size:13px;opacity:.65;">
-      WELCOME TO YOUR DIGITAL WORLD
-    </div>
-<!-- FUTURISTIC SEARCH BOX -->
-<div style="margin-top:30px;">
+        <div class="quick-grid" id="quickLinks">
+          <button class="quick-tile" data-url="https://chatgpt.com"><span>🤖</span><small>ChatGPT</small></button>
+          <button class="quick-tile" data-url="https://www.google.com"><span>🔍</span><small>Google</small></button>
+          <button class="quick-tile" data-url="https://www.youtube.com"><span>▶️</span><small>YouTube</small></button>
+          <button class="quick-tile" data-url="https://www.facebook.com"><span>ⓕ</span><small>Facebook</small></button>
+          <button class="quick-tile" data-url="https://www.tiktok.com"><span>🎵</span><small>TikTok</small></button>
+          <button class="quick-tile" data-url="https://www.instagram.com"><span>📸</span><small>Instagram</small></button>
+          <button class="quick-tile" data-url="https://line.me"><span>💚</span><small>LINE</small></button>
+          <button class="quick-tile" data-url="https://www.tradingview.com"><span>📈</span><small>TradingView</small></button>
+          <button class="quick-tile" data-url="https://www.netflix.com"><span>🎬</span><small>Netflix</small></button>
+          <button class="quick-tile" data-url="https://maps.google.com"><span>📍</span><small>Maps</small></button>
+          <button class="quick-tile" data-url="https://www.wikipedia.org"><span>🌐</span><small>Wikipedia</small></button>
+          <button class="quick-tile" data-url="https://drive.google.com"><span>📁</span><small>Drive</small></button>
+        </div>
 
-  <form id="pbSearchForm"
-        style="display:flex;gap:8px;"
-        onsubmit="return pbSearchWeb(event)">
+        <div class="glass-card info-card">
+          <span class="card-label">PRO-BROWSER HYBRID</span>
+          <h3>One browser. Many possibilities.</h3>
+          <p class="muted">จัดการแท็บ ค้นหาเว็บไซต์ และเก็บเว็บโปรดไว้ในพื้นที่เดียว</p>
+        </div>
+      </section>
 
-    <input
-      id="pbSearchInput"
-      type="text"
-      placeholder="ค้นหาเว็บไซต์ หรือพิมพ์ URL..."
-      autocomplete="off"
-      style="
-        flex:1;
-        min-width:0;
-        padding:16px;
-        color:white;
-        background:rgba(255,255,255,.08);
-        border:1px solid rgba(0,200,255,.3);
-        border-radius:16px;
-        outline:none;
-        font-size:14px;
-        backdrop-filter:blur(15px);
-      "
-    >
+      <section class="page-view" id="browserPage">
+        <div class="browser-heading">
+          <div>
+            <span class="eyebrow">BROWSING SESSION</span>
+            <h2 id="browserTitle">แท็บใหม่</h2>
+          </div>
+          <button class="small-button" id="openExternalButton">เปิดภายนอก ↗</button>
+        </div>
+        <div class="web-frame-wrap" id="frameWrap">
+          <iframe id="webFrame" title="เว็บไซต์" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
+          <div class="frame-empty" id="frameEmpty">
+            <div class="empty-symbol">◎</div>
+            <h3>พร้อมท่องโลกออนไลน์</h3>
+            <p>ค้นหาเว็บไซต์หรือใส่ URL ด้านบน</p>
+          </div>
+        </div>
+        <p class="frame-hint">หากเว็บไซต์ไม่อนุญาตให้แสดงในหน้านี้ ให้กด “เปิดภายนอก”</p>
+      </section>
 
-    <button type="submit"
-      class="pb-glass-button pb-glow"
-      style="color:#00d9ff;font-size:17px;">
-      🔍
-    </button>
+      <section class="page-view" id="bookmarksPage">
+        <div class="section-heading">
+          <div><span class="eyebrow">SAVED WEBSITES</span><h2>BOOKMARKS</h2></div>
+        </div>
+        <div class="list-panel" id="bookmarkList"></div>
+      </section>
 
-  </form>
+      <section class="page-view" id="historyPage">
+        <div class="section-heading">
+          <div><span class="eyebrow">RECENT ACTIVITY</span><h2>HISTORY</h2></div>
+          <button class="small-button danger" id="clearHistoryButton">ล้างประวัติ</button>
+        </div>
+        <div class="list-panel" id="historyList"></div>
+      </section>
 
-</div>
+      <section class="page-view" id="settingsPage">
+        <div class="section-heading">
+          <div><span class="eyebrow">PERSONALIZE</span><h2>SETTINGS</h2></div>
+        </div>
+        <div class="list-panel settings-panel">
+          <div class="setting-row">
+            <div><strong>ธีมหน้าจอ</strong><small>Cyberpunk Glass</small></div>
+            <span class="setting-value">ACTIVE</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>เครื่องมือค้นหา</strong><small>Google Search</small></div>
+            <span class="setting-value">GOOGLE</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>โหมดการเปิดเว็บ</strong><small>เปิดในแท็บและเปิดภายนอกเมื่อจำเป็น</small></div>
+            <span class="setting-value">HYBRID</span>
+          </div>
+          <button class="wide-button" id="installButton" hidden>ติดตั้ง Pro-Browser</button>
+          <button class="wide-button secondary" id="clearDataButton">ล้างข้อมูลแอป</button>
+          <p class="muted settings-note">ข้อมูลบุ๊กมาร์ก ประวัติ และแท็บถูกจัดเก็บในอุปกรณ์นี้</p>
+        </div>
+      </section>
+    </main>
 
-<script>
-function pbSearchWeb(event){
-  event.preventDefault();
+    <nav class="bottom-nav">
+      <button class="bottom-item active" data-page="home"><span>⌂</span><small>หน้าหลัก</small></button>
+      <button class="bottom-item" data-page="bookmarks"><span>☆</span><small>เว็บโปรด</small></button>
+      <button class="bottom-item" data-page="history"><span>◷</span><small>ประวัติ</small></button>
+      <button class="bottom-item" data-page="settings"><span>⚙</span><small>ตั้งค่า</small></button>
+    </nav>
 
-  const input = document.getElementById('pbSearchInput');
-  const value = input.value.trim();
-
-  if(!value) return false;
-
-  const isURL =
-    /^(https?:\/\/)/i.test(value) ||
-    /^[\w-]+\.[a-z]{2,}/i.test(value);
-
-  const target = isURL
-    ? (value.startsWith('http') ? value : 'https://' + value)
-    : 'https://www.google.com/search?q=' + encodeURIComponent(value);
-
-  window.location.href = target;
-
-  return false;
-}
-</script>
-
-
+    <div class="toast" id="toast" role="status"></div>
   </div>
 
-</section>
-
-<script>
-(function(){
-  function updatePBClock(){
-    const now = new Date();
-
-    const clock = document.getElementById('pbClock');
-    const date = document.getElementById('pbDate');
-
-    if(clock){
-      clock.textContent = now.toLocaleTimeString('th-TH',{
-        hour:'2-digit',
-        minute:'2-digit',
-        hour12:false
-      });
-    }
-
-    if(date){
-      date.textContent = now.toLocaleDateString('th-TH',{
-        weekday:'long',
-        day:'numeric',
-        month:'long',
-        year:'numeric'
-      });
-    }
-  }
-
-  updatePBClock();
-  setInterval(updatePBClock,1000);
-})();
-</script>
+  <script src="./app.js"></script>
 </body>
 </html>
