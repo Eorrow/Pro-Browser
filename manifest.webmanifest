@@ -2,20 +2,20 @@
 {
   "id": "./",
   "name": "PRO-BROWSER",
-  "short_name": "PRO-BROWSER",
-  "description": "Your World. Your Web.",
+  "short_name": "PRO BROWSER",
+  "description": "Your world. Your web.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#020611",
-  "theme_color": "#101b39",
+  "background_color": "#080b16",
+  "theme_color": "#080b16",
   "icons": [
     {
-      "src": "./icon.svg?v=2",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
