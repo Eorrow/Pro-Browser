@@ -224,6 +224,65 @@ nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:n
     <div style="text-align:center;font-size:13px;opacity:.65;">
       WELCOME TO YOUR DIGITAL WORLD
     </div>
+<!-- FUTURISTIC SEARCH BOX -->
+<div style="margin-top:30px;">
+
+  <form id="pbSearchForm"
+        style="display:flex;gap:8px;"
+        onsubmit="return pbSearchWeb(event)">
+
+    <input
+      id="pbSearchInput"
+      type="text"
+      placeholder="ค้นหาเว็บไซต์ หรือพิมพ์ URL..."
+      autocomplete="off"
+      style="
+        flex:1;
+        min-width:0;
+        padding:16px;
+        color:white;
+        background:rgba(255,255,255,.08);
+        border:1px solid rgba(0,200,255,.3);
+        border-radius:16px;
+        outline:none;
+        font-size:14px;
+        backdrop-filter:blur(15px);
+      "
+    >
+
+    <button type="submit"
+      class="pb-glass-button pb-glow"
+      style="color:#00d9ff;font-size:17px;">
+      🔍
+    </button>
+
+  </form>
+
+</div>
+
+<script>
+function pbSearchWeb(event){
+  event.preventDefault();
+
+  const input = document.getElementById('pbSearchInput');
+  const value = input.value.trim();
+
+  if(!value) return false;
+
+  const isURL =
+    /^(https?:\/\/)/i.test(value) ||
+    /^[\w-]+\.[a-z]{2,}/i.test(value);
+
+  const target = isURL
+    ? (value.startsWith('http') ? value : 'https://' + value)
+    : 'https://www.google.com/search?q=' + encodeURIComponent(value);
+
+  window.location.href = target;
+
+  return false;
+}
+</script>
+
 
   </div>
 
