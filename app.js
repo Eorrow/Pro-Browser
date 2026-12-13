@@ -500,6 +500,23 @@ function clearAppData() {
   toast("ล้างข้อมูลเรียบร้อย");
 }
 
+function setupPBSearch() {
+  const form = document.getElementById("pbSearchForm");
+  const input = document.getElementById("pbSearchInput");
+
+  if (!form || !input) return;
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const value = input.value.trim();
+    if (!value) return;
+
+    const url = normalizeInput(value);
+    window.location.assign(url);
+  });
+}
+
 function setupEvents() {
   $("#newTabButton").addEventListener("click", newTab);
   $("#newTabTop").addEventListener("click", newTab);
@@ -571,6 +588,7 @@ function startApp() {
   state.activeId = tab.id;
 
   setupEvents();
+ setupPBSearch();
   renderTabs();
   updateClock();
   setInterval(updateClock, 1000);
