@@ -2,22 +2,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9deeff"/>
-      <stop offset="1" stop-color="#9564ff"/>
+      <stop offset="0%" stop-color="#080d20"/>
+      <stop offset="100%" stop-color="#190b35"/>
     </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="15" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00eaff"/>
+      <stop offset="50%" stop-color="#477cff"/>
+      <stop offset="100%" stop-color="#c34dff"/>
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#080b16"/>
-  <rect x="36" y="36" width="440" height="440" rx="95" fill="url(#bg)" opacity=".16"/>
-  <path d="M256 66 421 161v190L256 446 91 351V161z"
-        fill="none" stroke="url(#bg)" stroke-width="14" filter="url(#glow)"/>
-  <path d="M326 174c-20-15-42-23-70-23-65 0-109 45-109 105s44 105 109 105c28 0 52-9 71-25"
-        fill="none" stroke="url(#bg)" stroke-width="34" stroke-linecap="round"/>
-  <path d="M265 256h99" stroke="#fff" stroke-width="25" stroke-linecap="round"/>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="100"
+        fill="none" stroke="url(#neon)" stroke-width="8"/>
+
+  <path d="M105 390V122h125c85 0 125 42 125 112s-40 112-125 112h-48"
+        fill="none" stroke="url(#neon)" stroke-width="38"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M255 390V122h125c85 0 125 42 125 112s-40 112-125 112h-48"
+        fill="none" stroke="#a855f7" stroke-width="30"
+        stroke-linecap="round" stroke-linejoin="round"
+        opacity=".9"/>
+
+  <path d="M105 122h125c85 0 125 42 125 112"
+        fill="none" stroke="#ffffff" stroke-width="5"
+        opacity=".35"/>
+
+  <text x="256" y="455" text-anchor="middle"
+        font-family="Arial,sans-serif" font-size="28"
+        font-weight="bold" letter-spacing="12"
+        fill="#ffffff">PRO</text>
 </svg>
