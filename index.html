@@ -261,26 +261,35 @@ nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:n
 </div>
 
 <script>
-function pbSearchWeb(event){
-  event.preventDefault();
-
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('pbSearchForm');
   const input = document.getElementById('pbSearchInput');
-  const value = input.value.trim();
 
-  if(!value) return false;
+  if (!form || !input) return;
 
-  const isURL =
-    /^(https?:\/\/)/i.test(value) ||
-    /^[\w-]+\.[a-z]{2,}/i.test(value);
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-  const target = isURL
-    ? (value.startsWith('http') ? value : 'https://' + value)
-    : 'https://www.google.com/search?q=' + encodeURIComponent(value);
+    const value = input.value.trim();
+    if (!value) {
+      input.focus();
+      return;
+    }
 
-  window.location.href = target;
+    const isURL =
+      /^(https?:\/\/)/i.test(value) ||
+      /^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(value);
 
-  return false;
-}
+    const target = isURL
+      ? (/^https?:\/\//i.test(value)
+          ? value
+          : 'https://' + value)
+      : 'https://www.google.com/search?q=' +
+          encodeURIComponent(value);
+
+    window.location.assign(target);
+  });
+});
 </script>
 
   </div>
