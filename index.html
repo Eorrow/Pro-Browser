@@ -260,38 +260,6 @@ nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}nav .btn{white-space:n
 
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const form = document.getElementById('pbSearchForm');
-  const input = document.getElementById('pbSearchInput');
-
-  if (!form || !input) return;
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    const value = input.value.trim();
-    if (!value) {
-      input.focus();
-      return;
-    }
-
-    const isURL =
-      /^(https?:\/\/)/i.test(value) ||
-      /^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(value);
-
-    const target = isURL
-      ? (/^https?:\/\//i.test(value)
-          ? value
-          : 'https://' + value)
-      : 'https://www.google.com/search?q=' +
-          encodeURIComponent(value);
-
-    window.location.assign(target);
-  });
-});
-</script>
-
   </div>
 
 </section>
