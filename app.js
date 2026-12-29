@@ -1,21 +1,174 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('cb_'+k))??d}catch{return d}};
-let bookmarks=read('bookmarks',[]),history=read('history',[]),tabs=[{id:1,url:'',title:'Home'}],active=1,nextId=1,trail=[],pos=-1;
-const persist=()=>{localStorage.setItem('cb_bookmarks',JSON.stringify(bookmarks));localStorage.setItem('cb_history',JSON.stringify(history))};
-function notice(s){$('notice').textContent=s;$('notice').hidden=false}
-function normalize(v){v=v.trim();if(!v)return '';if(/^https?:\/\//i.test(v))return v;if(/^[\w-]+(\.[\w-]+)+([/:?#].*)?$/i.test(v))return 'https://'+v;return 'https://www.google.com/search?q='+encodeURIComponent(v)}
-function tab(){return tabs.find(t=>t.id===active)}
-function renderTabs(){let el=$('tabs');el.replaceChildren();tabs.forEach(t=>{let b=document.createElement('button');b.className='tab '+(t.id===active?'active':'');b.textContent=t.title;b.onclick=()=>{active=t.id;$('address').value=t.url;renderTabs()};el.append(b)});let n=document.createElement('button');n.className='tab';n.textContent='＋ แท็บใหม่';n.onclick=newTab;el.append(n)}
-function page(name){document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));$(name).classList.add('show');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));if(name==='bookmarks')renderBookmarks();if(name==='history')renderHistory()}
-function newTab(){tabs.push({id:++nextId,url:'',title:'Home'});active=nextId;$('address').value='';renderTabs();page('home')}
-function go(v,record=true){let url=normalize(v);if(!url)return;let t=tab();t.url=url;try{t.title=new URL(url).hostname}catch{t.title='Website'}$('address').value=url;if(record){trail=trail.slice(0,pos+1);trail.push(url);pos++;history.unshift({url,time:new Date().toLocaleString('th-TH')});history=history.slice(0,150);persist()}renderTabs();window.open(url,'_blank','noopener,noreferrer');notice('เปิด '+url+' ในแท็บใหม่ของเบราว์เซอร์แล้ว')}
-$('go').onclick=()=>go($('address').value);
+let bookmarks=read('bookmarks',[]);
+let history=read('history',[]);
+let tabs=read('tabs',[{id:1,url:'',title:'Home',trail:[],pos:-1}]);
+let active=tabs[0]?.id||1;
+let nextId=Math.max(0,...tabs.map(t=>t.id));
+const persist=()=>{
+ localStorage.setItem('cb_bookmarks',JSON.stringify(bookmarks));
+ localStorage.setItem('cb_history',JSON.stringify(history));
+ localStorage.setItem('cb_tabs',JSON.stringify(tabs));
+};
+function tab(){
+ return tabs.find(t=>t.id===active);
+}
+
+function renderTabs(){
+ const el=$('tabs');
+ el.replaceChildren();
+
+ tabs.forEach(t=>{
+  const box=document.createElement('div');
+  box.className='tab '+(t.id===active?'active':'');
+
+  const name=document.createElement('span');
+  name.textContent=t.title;
+  name.style.cursor='pointer';
+  name.style.flex='1';
+
+  name.onclick=()=>{
+   active=t.id;
+   $('address').value=t.url||'';
+   renderTabs();
+  };
+
+  const close=document.createElement('button');
+  close.textContent='×';
+  close.className='tab-close';
+  close.onclick=e=>{
+   e.stopPropagation();
+   closeTab(t.id);
+  };
+
+  box.append(name,close);
+  el.append(box);
+ });
+
+ const add=document.createElement('button');
+ add.className='tab';
+ add.textContent='＋';
+ add.title='เปิดแท็บใหม่';
+ add.onclick=newTab;
+ el.append(add);
+}
+
+function closeTab(id){
+ if(tabs.length===1){
+  tabs[0]={id:tabs[0].id,url:'',title:'Home',trail:[],pos:-1};
+  active=tabs[0].id;
+ }else{
+  const index=tabs.findIndex(t=>t.id===id);
+  tabs=tabs.filter(t=>t.id!==id);
+
+  if(active===id){
+   active=tabs[Math.max(0,index-1)].id;
+  }
+ }
+
+ $('address').value=tab().url||'';
+ page('home');
+ persist();
+ renderTabs();
+}
+
+function newTab(){
+ const id=++nextId;
+
+ tabs.push({
+  id,
+  url:'',
+  title:'Home',
+  trail:[],
+  pos:-1
+ });
+
+ active=id;
+ $('address').value='';
+ renderTabs();
+ page('home');
+ persist();
+}
+function go(v,record=true){
+ let url=normalize(v);
+ if(!url)return;
+
+ let t=tab();
+
+ t.url=url;
+
+ try{
+  t.title=new URL(url).hostname;
+ }catch{
+  t.title='Website';
+ }
+
+ if(!t.trail)t.trail=[];
+ if(t.pos===undefined)t.pos=-1;
+
+ if(record){
+  t.trail=t.trail.slice(0,t.pos+1);
+  t.trail.push(url);
+  t.pos++;
+
+  history.unshift({
+   url,
+   time:new Date().toLocaleString('th-TH')
+  });
+
+  history=history.slice(0,150);
+  persist();
+ }
+
+ $('address').value=url;
+ renderTabs();
+
+ window.open(url,'_blank','noopener,noreferrer');
+
+ notice('เปิด '+url+' ในเบราว์เซอร์แล้ว');
+}
 $('address').addEventListener('keydown',e=>{if(e.key==='Enter')go(e.target.value)});
 $('search').onsubmit=e=>{e.preventDefault();go($('query').value)};
 document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>go(b.dataset.url));
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
-$('back').onclick=()=>{if(pos>0){pos--;go(trail[pos],false)}else notice('ไม่มีหน้าก่อนหน้าในประวัตินี้')};
+$('back').onclick=()=>{
+ const t=tab();
+
+ if(t.pos>0){
+  t.pos--;
+  t.url=t.trail[t.pos];
+  $('address').value=t.url;
+  persist();
+  window.open(t.url,'_blank','noopener,noreferrer');
+ }else{
+  notice('ไม่มีหน้าก่อนหน้า');
+ }
+};
+
+$('forward').onclick=()=>{
+ const t=tab();
+
+ if(t.pos<t.trail.length-1){
+  t.pos++;
+  t.url=t.trail[t.pos];
+  $('address').value=t.url;
+  persist();
+  window.open(t.url,'_blank','noopener,noreferrer');
+ }else{
+  notice('ไม่มีหน้าถัดไป');
+ }
+};
+
+$('refresh').onclick=()=>{
+ const t=tab();
+
+ if(t.url){
+  window.open(t.url,'_blank','noopener,noreferrer');
+ }else{
+  notice('หน้าแรกพร้อมใช้งาน');
+ }
+};
 $('forward').onclick=()=>{if(pos<trail.length-1){pos++;go(trail[pos],false)}else notice('ไม่มีหน้าถัดไป')};
 $('refresh').onclick=()=>tab().url?go(tab().url,false):notice('หน้าแรกพร้อมใช้งาน');
 function renderBookmarks(){let el=$('bookmarkList');el.replaceChildren();if(!bookmarks.length){el.innerHTML='<div class="empty">ยังไม่มีเว็บไซต์โปรด</div>';return}bookmarks.forEach(url=>{let row=document.createElement('div');row.className='row';let open=document.createElement('button');open.className='btn';open.textContent=url;open.onclick=()=>go(url);let del=document.createElement('button');del.className='btn';del.textContent='ลบ';del.onclick=()=>{bookmarks=bookmarks.filter(x=>x!==url);persist();renderBookmarks()};row.append(open,del);el.append(row)})}
